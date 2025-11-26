@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +9,11 @@
 </head>
 <body>
 
+    <!-- Contenedor principal -->
     <main class="weather-container">
         <h1>Weather Dashboard</h1>
         
+        <!-- Inputs -->
         <div class="input-group">
             <label for="latitude-input">Latitude</label>
             <input type="number" id="latitude-input" placeholder="e.g. 19.43" value="25.666815" step="any">
@@ -21,10 +24,12 @@
             <input type="number" id="longitude-input" placeholder="e.g. -99.13" value="-100.28233" step="any">
         </div>
 
+        <!-- Botón -->
         <button id="fetch-btn" class="btn-primary" onclick="handleFetchClick()">
             Get Weather
         </button>
 
+        <!-- Resultado -->
         <div id="weather-result" class="result-box hidden">
             <p>Temperature: <span id="temp-display">--</span> °C</p>
             <p>Wind Speed: <span id="wind-display">--</span> km/h</p>

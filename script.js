@@ -1,24 +1,25 @@
-console.log("Hola api clima");
 
-async function fetchWeatherData( latitude, longitude) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
-    const response = await fetch(url);
-    console.log(response);
-    const data = await response.json();
-    console.log(data);
-    console.log(data.elevation);
-    console.log(data.current_weather);
-    console.log(data.current_weather.temperature);
-    return data.current_weather;
-}
-// fetchWeatherData( 25.666815, -100.28233);
-async function handleFetchClick(){
-    console.log("Boton fetch clickeado");
-    const latitude = document.getElementById("latitude-input").value;
-    const longitude = document.getElementById("longitude-input").value;
-    const currentTemperature = document.getElementById("temp-display");
+async function handleFetchClick() {
+    const lat = document.getElementById('latitude-input').value;
+    const lon = document.getElementById('longitude-input').value;
 
-    const currentWeather = await fetchWeatherData(latitude, longitude);
-    currentTemperature.textContent = currentWeather.temperature;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
 
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const temp = data.current_weather.temperature;
+        const wind = data.current_weather.windspeed;
+
+        // Mostrar datos
+        document.getElementById('temp-display').textContent = temp.toFixed(1);
+        document.getElementById('wind-display').textContent = wind.toFixed(1);
+        document.getElementById('weather-result').classList.remove('hidden');
+
+        console.log(`Temp: ${temp}°C, Wind: ${wind} km/h`);
+    } catch (error) {
+        console.error("Error al obtener datos:", error);
+        alert("No se pudo obtener el clima. Revisa la consola.");
+    }
 }
